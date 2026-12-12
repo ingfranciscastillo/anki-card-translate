@@ -1,0 +1,54 @@
+.atr-bar {
+  display: block;
+  margin: 0.8em 0 0.5em;
+}
+.atr-btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 36px;
+  padding: 7px 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.atr-btn:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.atr-btn[aria-pressed="true"] {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.atr-btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.atr-btn:focus {
+  outline: none;
+}
+.atr-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.atr-status {
+  margin-left: 0.6em;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.atr-tr {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.9em;
+  font-style: normal;
+  font-weight: normal;
+  opacity: 0.72;
+  white-space: pre-line;
+}
+.atr-off .atr-tr {
+  display: none;
+}

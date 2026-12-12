@@ -1,0 +1,14 @@
+{
+  "target_language": "auto",
+  "source_language": "auto",
+  "translate_automatically": false,
+  "shortcut_key": "t",
+  "skip_note_types": [],
+  "labels": {
+    "show": "",
+    "hide": "",
+    "loading": "",
+    "error": "",
+    "nothing": ""
+  }
+}
