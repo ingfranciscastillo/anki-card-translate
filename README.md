@@ -2,7 +2,7 @@
 
 An Anki add-on that puts a Translate button on the answer side of every card. Press it, or the T key, and each paragraph, list item or table cell shows its translation right below the original. Press it again to hide the translations.
 
-It works with any note type. You don't need an API key or an account, and nothing is written to your notes: the translations only appear on screen while you review.
+It works with any note type and needs no API key or account. Your notes stay as they are, because the translations only appear on screen while you review.
 
 ## Install
 
@@ -10,9 +10,9 @@ Download `card_translate.ankiaddon` from the [Releases page](../../releases/late
 
 ## How it works
 
-When an answer is shown, the add-on looks for the text after the line between question and answer (`<hr id=answer>`). Cards without that line are translated whole. It splits the text into blocks (paragraphs, list items, table cells, and loose text between them) and sends them to Google Translate in a few batched requests. Each translation is inserted under its block.
+When Anki shows an answer, the add-on takes the text after the line between question and answer (`<hr id=answer>`), or the whole card if that line is missing. It splits the text into blocks (paragraphs, list items, table cells, and loose text between them), sends them to Google Translate in a few batched requests, and puts each translation under its block.
 
-Blocks already in the target language are left alone. Audio buttons, images, code and form fields are skipped.
+The add-on leaves blocks that are already in the target language untouched, and skips audio buttons, images, code and form fields.
 
 ## Settings
 
@@ -29,7 +29,7 @@ Tools → Add-ons → Card Translate Button → Config.
 
 ## Privacy
 
-Translations come from Google Translate's free web endpoint (`translate.googleapis.com`). When you press the button, the text of that answer is sent to Google. With automatic translation on, that happens for every answer. Nothing else leaves your computer.
+Translations come from Google Translate's free web endpoint (`translate.googleapis.com`). Pressing the button sends the text of that answer to Google, and with automatic translation on, every answer you see is sent. The add-on sends nothing else.
 
 ## Limitations
 
@@ -53,7 +53,7 @@ docs/                  AnkiWeb listing text
 
 To try changes, copy or symlink `card_translate/` into your Anki `addons21` folder and restart Anki. To release:
 
-1. Bump `human_version` in `card_translate/manifest.json`.
+1. Bump `human_version` in `card_translate/manifest.json` and add an entry to [CHANGELOG.md](CHANGELOG.md).
 2. Run `python3 build.py`.
 3. Upload `dist/card_translate.ankiaddon` at https://ankiweb.net/shared/upload and attach it to a GitHub release.
 
